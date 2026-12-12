@@ -24,6 +24,7 @@ brew_buddy.py       my cheaper version (retrieval + order-status skip)
 llm.py              the one place that talks to the LLM provider (shared by both versions)
 report.py           builds the results table from results_*.json + eval/scores.csv
 eval/scores.csv     my hand scores (good / bad) for every answer of every version
+eval/score_ui.py    local web page for scoring: both answers side by side, saves to scores.csv
 results_*.json      raw outputs from each run, committed as-is
 part_c/             support tool: data generator, SQLite setup, search, replies, flags
 ai-logs/            exported AI session transcripts, raw
@@ -44,10 +45,11 @@ AI_NOTES.md         where the AI got things wrong, and one decision I made again
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # then add your key
-python baseline.py              # writes results_baseline.json (15 API calls, big model, whole KB)
+PYTHONUTF8=1 python baseline.py # writes results_baseline.json (15 API calls, big model, whole KB)
+                                # PYTHONUTF8=1: starter code saves without encoding, crashes on Windows otherwise
 python brew_buddy.py --dry-run   # shows routing + retrieved KB ids, no API calls
 python brew_buddy.py            # writes results_mine.json (13 API calls, small model, top-3 KB)
-# score each answer by hand in eval/scores.csv (good / bad), then:
+python eval/score_ui.py         # score each answer good / bad at http://127.0.0.1:8000, then:
 python report.py                # prints the README results table
 ```
 

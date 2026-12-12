@@ -41,7 +41,7 @@ Written 2026-12-12 so work can continue in a new Claude Code session on Adi's la
 
 - **Fri 11 — done:** repo setup, CLAUDE.md, kb (20 entries), eval questions + expected answers
   (committed before any model run), .env.example, AI_NOTES template.
-- **Sat 12 — code done, not run yet:** Part B (see below).
+- **Sat 12–Sun 13 morning — done:** Part B run and scored (see Current state).
 - **Sun 13:** Part C with SQLite.
 - **Mon 14:** one single-page scrollable site: nice hero, a Part B section (chat box + results
   table), a Part C section (the support tool). Only after B and C work. Then README, AI_NOTES,
@@ -74,17 +74,19 @@ Written 2026-12-12 so work can continue in a new Claude Code session on Adi's la
 - `baseline.py` starter code, only `call_llm` filled in.
 - `brew_buddy.py` cheaper version. `report.py` prints the README table from `results_*.json`
   and `eval/scores.csv`.
-- Tested end-to-end with a fake LLM only. **No real API call has been made yet.**
+- Real runs done 12–13 Dec: baseline 11/15 good, ₹49.22 per 1,000 Qs, 4.44 s;
+  mine 12/15 good, ₹6.12 per 1,000 Qs, 0.47 s. Total spend ~₹1.6 (43 calls).
+- First baseline run crashed on save (starter code has no `encoding=`, cp1252 on Windows);
+  re-ran with `PYTHONUTF8=1`. The lost run's 15 calls are the first 15 lines of usage_log.jsonl.
+- Scored by Adi in `eval/score_ui.py` (strict reading of expected.md: Hindi script ≠ Hinglish).
 
 ## Next steps (in order)
 
-1. Adi: `pip install -r requirements.txt`, create `.env` with `GROQ_API_KEY`, run
-   `python brew_buddy.py --dry-run`, `python baseline.py`, `python brew_buddy.py`.
-2. Adi scores every answer good/bad in `eval/scores.csv` against `eval/expected.md`.
-3. `python report.py`, paste the table into README, commit results + `usage_log.jsonl`.
-4. Optional: `python brew_buddy.py --model big --out results_retrieval_only.json` to show how much
+1. ~~Run both versions~~, ~~score~~, ~~table in README~~: done 13 Dec.
+2. Optional: `python brew_buddy.py --model big --out results_retrieval_only.json` to show how much
    of the saving comes from retrieval alone.
-5. Sunday: Part C.
+3. Bonus: Dubai paragraph / config.
+4. Sunday: Part C.
 
 ## Candidate AI mistakes seen so far (Adi decides which to use, in their own words)
 
@@ -96,6 +98,8 @@ These really happened while building; verify against the git history and ai-logs
 - Order-status regex first flagged "I have not received my refund" as "where is my order" and
   missed "DB10231 not delivered yet". Caught by testing extra phrases; fixed the pattern.
 - KB entries with `": "` inside the text broke YAML parsing; caught by a parse check.
+- The starter code's `open("results_baseline.json", "w")` has no encoding; first real run lost
+  all 15 answers on Windows. The fake-LLM test never returned non-ASCII, so it didn't catch it.
 - Llama models were the first suggestion for Groq but are no longer self-serve; caught by checking
   Groq's live model page.
 

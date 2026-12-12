@@ -37,8 +37,9 @@ def cost_usd(row, default_model):
 
 
 def load_scores():
-    """eval/scores.csv: one row per question, columns n, then one column per results
-    file name (e.g. results_baseline), each filled in by hand with good / bad."""
+    """eval/scores.csv: one row per question. Columns used here are one per results file
+    name (results_baseline, results_mine), each good / bad by hand. The other columns
+    (question, expected, both answers, notes) are there to read while scoring."""
     try:
         with open(SCORES_FILE, encoding="utf-8") as f:
             return list(csv.DictReader(f))
