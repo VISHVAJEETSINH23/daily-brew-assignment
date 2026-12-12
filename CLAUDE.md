@@ -20,6 +20,8 @@ eval/expected.md    what a good answer to each question must contain (written be
 baseline.py         the starter code from the assignment, only call_llm filled in
 brew_buddy.py       my cheaper version (retrieval + order-status skip)
 llm.py              the one place that talks to the LLM provider (shared by both versions)
+report.py           builds the results table from results_*.json + eval/scores.csv
+eval/scores.csv     my hand scores (good / bad) for every answer of every version
 results_*.json      raw outputs from each run, committed as-is
 part_c/             support tool: data generator, SQLite setup, search, replies, flags
 ai-logs/            exported AI session transcripts, raw
@@ -40,10 +42,16 @@ AI_NOTES.md         where the AI got things wrong, and one decision I made again
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # then add your key
-python baseline.py     # writes results_baseline.json
+python baseline.py              # writes results_baseline.json (15 API calls, big model, whole KB)
+python brew_buddy.py --dry-run   # shows routing + retrieved KB ids, no API calls
+python brew_buddy.py            # writes results_mine.json (13 API calls, small model, top-3 KB)
+# score each answer by hand in eval/scores.csv (good / bad), then:
+python report.py                # prints the README results table
 ```
 
-(More commands are added here as each part is built.)
+Provider: Groq. Models: openai/gpt-oss-120b (big) and openai/gpt-oss-20b (small).
+Llama models on Groq are enterprise-only since Aug 2026, so don't suggest them.
+Every API call appends its raw usage to usage_log.jsonl (commit it with the results).
 
 ## Do not
 
