@@ -2,6 +2,8 @@
 
 Instructions for AI coding tools working in this repo. Read this before changing anything.
 
+Full background, decisions so far and next steps: @docs/HANDOFF.md
+
 ## What this project is
 
 A take-home assignment for a made-up D2C coffee brand, **Daily Brew**.
