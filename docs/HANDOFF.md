@@ -42,7 +42,7 @@ Written 2026-12-12 so work can continue in a new Claude Code session on Adi's la
 - **Fri 11 — done:** repo setup, CLAUDE.md, kb (20 entries), eval questions + expected answers
   (committed before any model run), .env.example, AI_NOTES template.
 - **Sat 12–Sun 13 morning — done:** Part B run and scored (see Current state).
-- **Sun 13:** Part C with SQLite.
+- **Sun 13 — done:** Part C with SQLite (see Current state).
 - **Mon 14:** one single-page scrollable site: nice hero, a Part B section (chat box + results
   table), a Part C section (the support tool). Only after B and C work. Then README, AI_NOTES,
   ai-logs, video. Submit in the evening.
@@ -79,6 +79,15 @@ Written 2026-12-12 so work can continue in a new Claude Code session on Adi's la
 - First baseline run crashed on save (starter code has no `encoding=`, cp1252 on Windows);
   re-ran with `PYTHONUTF8=1`. The lost run's 15 calls are the first 15 lines of usage_log.jsonl.
 - Scored by Adi in `eval/score_ui.py` (strict reading of expected.md: Hindi script ≠ Hinglish).
+- **Part C done 13 Dec** (`part_c/`, README section written). 1,000 orders / 87 tickets (56 open),
+  fixed AS_OF 2026-12-13 18:00, added `shipped_at` column (assumed for the 4 given orders).
+  Flags: 27 late (shipped > 7 days, not delivered), 9 customers with > 1 open ticket, plus
+  1 stuck in packing. Page: search + type-ahead suggestions, urgent-first tickets with editable
+  replies, Resolve/Undo, Resolved tab, logo, ivory/charcoal design (red = late only, amber =
+  needs attention). 13 tests. `bench.py`: indexed search 0.2–0.5 ms median at 1 lakh and at
+  10 lakh; without indexes 13–53 ms at 1 lakh, 135–550 ms at 10 lakh.
+- Original logo `Daily Brew Gold Emblem.png` (1 MB) is kept out of git; the page uses cropped
+  copies in `part_c/static/`.
 
 ## Next steps (in order)
 
@@ -86,7 +95,9 @@ Written 2026-12-12 so work can continue in a new Claude Code session on Adi's la
 2. Optional: `python brew_buddy.py --model big --out results_retrieval_only.json` to show how much
    of the saving comes from retrieval alone.
 3. Bonus: Dubai paragraph / config.
-4. Sunday: Part C.
+4. ~~Sunday: Part C~~: done 13 Dec.
+5. Monday: single-page site (Part B chat + results table + Part C), README "another week"
+   (include Part C ticket-list paging), AI_NOTES (Adi writes), ai-logs export, video, submit.
 
 ## Candidate AI mistakes seen so far (Adi decides which to use, in their own words)
 
@@ -102,6 +113,14 @@ These really happened while building; verify against the git history and ai-logs
   all 15 answers on Windows. The fake-LLM test never returned non-ASCII, so it didn't catch it.
 - Llama models were the first suggestion for Groq but are no longer self-serve; caught by checking
   Groq's live model page.
+- Part C: the type-ahead queries first built the GLOB/LIKE pattern inside SQL (`:prefix || '*'`),
+  so SQLite read the whole table instead of using the index. Caught with EXPLAIN QUERY PLAN;
+  fixed by passing the finished pattern; a test now checks every plan.
+- Part C: the first server was single-threaded and froze while a browser kept a connection open;
+  fixed with ThreadingHTTPServer (also in eval/score_ui.py).
+- Part C bench: the first run reported the index still in use after DROP INDEX (stale prepared
+  statement on the same connection); timings were right, the plan printout wasn't. Fixed by
+  reading the plan on a fresh connection.
 
 ## Watch out
 

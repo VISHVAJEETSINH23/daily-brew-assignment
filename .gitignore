@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 *.db
 .DS_Store
+
+# Part C live database: built from part_c/data/*.csv on first start or with --reset
+part_c/support.db

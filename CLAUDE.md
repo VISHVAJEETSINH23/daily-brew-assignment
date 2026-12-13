@@ -26,7 +26,7 @@ report.py           builds the results table from results_*.json + eval/scores.c
 eval/scores.csv     my hand scores (good / bad) for every answer of every version
 eval/score_ui.py    local web page for scoring: both answers side by side, saves to scores.csv
 results_*.json      raw outputs from each run, committed as-is
-part_c/             support tool: data generator, SQLite setup, search, replies, flags
+part_c/             support tool: generate_data, db (SQL), replies, views (HTML), app (server), static/, tests, bench
 ai-logs/            exported AI session transcripts, raw
 AI_NOTES.md         where the AI got things wrong, and one decision I made against it
 ```
@@ -51,6 +51,12 @@ python brew_buddy.py --dry-run   # shows routing + retrieved KB ids, no API call
 python brew_buddy.py            # writes results_mine.json (13 API calls, small model, top-3 KB)
 python eval/score_ui.py         # score each answer good / bad at http://127.0.0.1:8000, then:
 python report.py                # prints the README results table
+
+# Part C (no API key needed, stdlib + SQLite only)
+python part_c/generate_data.py  # rebuilds part_c/data/orders.csv + tickets.csv (seeded, same every run)
+python part_c/app.py            # support page at http://127.0.0.1:8001 (--reset rebuilds support.db)
+python -m unittest discover -s part_c -v   # Part C tests
+python part_c/bench.py          # search speed on 1 lakh orders, with/without indexes (temp DB)
 ```
 
 Provider: Groq. Models: openai/gpt-oss-120b (big) and openai/gpt-oss-20b (small).

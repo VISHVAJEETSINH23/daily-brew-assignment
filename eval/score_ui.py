@@ -12,7 +12,7 @@ import html
 import json
 import os
 import sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)            # all paths below are relative to the repo root
@@ -163,4 +163,4 @@ document.addEventListener('change', countDone); countDone();
 
 if __name__ == "__main__":
     print("Scoring page: http://127.0.0.1:8000  (Ctrl+C to stop)")
-    HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()  # one thread per request

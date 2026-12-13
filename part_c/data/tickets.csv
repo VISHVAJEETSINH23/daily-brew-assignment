@@ -1,0 +1,88 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9054922387,2026-11-29T03:42:35,whatsapp,received a leaking bottle,closed
+T504,9657976266,2026-11-29T12:18:36,whatsapp,got the wrong item in my box,open
+T505,7607737784,2026-11-29T19:14:58,whatsapp,"I never got my coffee, refund please",closed
+T506,7095154030,2026-11-29T20:26:37,email,it says delivered but I didn't get it,open
+T507,7126655973,2026-11-29T21:44:32,whatsapp,got the wrong item in my box,closed
+T508,6091822998,2026-11-30T20:09:23,whatsapp,when will I get my refund?,closed
+T509,9667956040,2026-11-30T20:45:46,email,received a leaking bottle,closed
+T510,6333381494,2026-12-01T23:46:46,instagram,it says delivered but I didn't get it,open
+T511,8635732892,2026-12-02T12:27:54,whatsapp,where is my order??,closed
+T512,9397040587,2026-12-03T04:00:39,email,order kab aayega?,closed
+T513,7431298619,2026-12-03T15:45:40,whatsapp,"my parcel seems stuck, please help",open
+T514,7839392082,2026-12-04T09:07:07,instagram,when will I get my refund?,closed
+T515,8350253645,2026-12-04T21:29:53,whatsapp,where is my order??,closed
+T516,7111749463,2026-12-05T06:35:31,email,order kab aayega?,closed
+T517,8961493803,2026-12-07T15:13:02,whatsapp,order kab aayega?,closed
+T518,6577277513,2026-12-07T19:07:05,email,received a leaking bottle,closed
+T519,6546106848,2026-12-07T21:10:01,whatsapp,tracking not updating since 3 days,closed
+T520,6301852098,2026-12-08T12:36:12,email,it says delivered but I didn't get it,closed
+T521,9453381845,2026-12-08T15:54:21,email,received a leaking bottle,open
+T522,9809592902,2026-12-08T23:00:35,whatsapp,order kab aayega?,closed
+T523,6714577113,2026-12-09T01:12:07,email,where is my order??,closed
+T524,6938714859,2026-12-09T02:20:39,email,got the wrong item in my box,closed
+T525,9734137483,2026-12-09T02:57:41,whatsapp,order kab aayega?,closed
+T526,9985720740,2026-12-09T04:10:05,instagram,"my parcel seems stuck, please help",open
+T527,8350253645,2026-12-09T10:46:53,email,where is my order??,closed
+T528,7936893723,2026-12-09T12:46:13,whatsapp,where is my order??,closed
+T529,7036888089,2026-12-09T15:16:02,whatsapp,tracking not updating since 3 days,closed
+T530,6059688180,2026-12-09T16:47:29,email,tracking not updating since 3 days,closed
+T531,6345152371,2026-12-09T19:04:35,instagram,tracking not updating since 3 days,open
+T532,6345152371,2026-12-09T20:37:06,instagram,Hello?? any update?,open
+T533,8884000365,2026-12-09T22:54:38,whatsapp,order kab aayega?,open
+T534,9426077141,2026-12-09T23:51:51,whatsapp,"my parcel seems stuck, please help",open
+T535,6231285410,2026-12-10T01:30:01,whatsapp,tracking not updating since 3 days,open
+T536,7070418881,2026-12-10T05:05:57,whatsapp,when will I get my refund?,open
+T537,9120665410,2026-12-10T05:10:29,instagram,got the wrong item in my box,open
+T538,9572360924,2026-12-10T06:31:26,email,where is my order??,open
+T539,8446212907,2026-12-10T06:32:53,whatsapp,got the wrong item in my box,closed
+T540,6546106848,2026-12-10T07:14:52,email,where is my order??,open
+T541,6496642478,2026-12-10T09:14:00,whatsapp,"I never got my coffee, refund please",open
+T542,9813706618,2026-12-10T13:55:09,whatsapp,"my parcel seems stuck, please help",open
+T543,6099577677,2026-12-10T19:15:21,whatsapp,where is my order??,closed
+T544,8366888337,2026-12-10T20:52:03,whatsapp,where is my order??,open
+T545,9687413037,2026-12-10T23:30:35,whatsapp,"my parcel seems stuck, please help",open
+T546,6469777727,2026-12-11T00:48:32,whatsapp,tracking not updating since 3 days,closed
+T547,9506113222,2026-12-11T03:59:51,whatsapp,tracking not updating since 3 days,open
+T548,8760494453,2026-12-11T08:22:51,email,"my parcel seems stuck, please help",open
+T549,9870644803,2026-12-11T08:45:37,instagram,"my parcel seems stuck, please help",open
+T550,9572360924,2026-12-11T11:33:36,email,"Still waiting, no reply yet!!",open
+T551,9809592902,2026-12-11T13:18:43,whatsapp,order kab aayega?,open
+T552,6398746640,2026-12-11T14:39:04,instagram,order kab aayega?,open
+T553,6438327438,2026-12-11T15:02:32,email,"my parcel seems stuck, please help",closed
+T554,7070418881,2026-12-11T19:58:27,whatsapp,"This is my second message, please reply",open
+T555,9493098181,2026-12-11T20:11:04,whatsapp,tracking not updating since 3 days,open
+T556,6664079913,2026-12-11T23:02:56,whatsapp,order kab aayega?,open
+T557,8378055859,2026-12-12T02:12:44,whatsapp,"my parcel seems stuck, please help",closed
+T558,6345152371,2026-12-12T03:58:33,whatsapp,"my parcel seems stuck, please help",open
+T559,6469777727,2026-12-12T04:43:20,instagram,tracking not updating since 3 days,closed
+T560,9397040587,2026-12-12T07:12:33,whatsapp,"my parcel seems stuck, please help",closed
+T561,6469777727,2026-12-12T08:17:44,whatsapp,"my parcel seems stuck, please help",open
+T562,6133598189,2026-12-12T09:13:37,instagram,where is my order??,open
+T563,6490300165,2026-12-12T09:34:31,whatsapp,order kab aayega?,open
+T564,7158233459,2026-12-12T11:06:25,whatsapp,tracking not updating since 3 days,open
+T565,8888653022,2026-12-12T11:17:50,whatsapp,it says delivered but I didn't get it,open
+T566,6438604076,2026-12-12T15:28:12,whatsapp,order kab aayega?,closed
+T567,8040783298,2026-12-12T16:40:51,whatsapp,order kab aayega?,open
+T568,6044649006,2026-12-12T19:31:41,whatsapp,tracking not updating since 3 days,open
+T569,7776594506,2026-12-12T19:45:28,email,where is my order??,open
+T570,9533974643,2026-12-12T19:58:52,email,where is my order??,open
+T571,8635732892,2026-12-12T20:22:14,whatsapp,tracking not updating since 3 days,open
+T572,8809921669,2026-12-12T21:39:51,whatsapp,got the wrong item in my box,open
+T573,8788865368,2026-12-12T23:35:45,email,"my parcel seems stuck, please help",open
+T574,8341199781,2026-12-13T00:23:43,whatsapp,"my parcel seems stuck, please help",open
+T575,9263293919,2026-12-13T04:28:43,email,tracking not updating since 3 days,open
+T576,8788865368,2026-12-13T06:16:38,whatsapp,order kab aayega?,open
+T577,6546106848,2026-12-13T07:40:16,email,Hello?? any update?,open
+T578,6003299995,2026-12-13T07:44:40,whatsapp,"It still shows packed, please check",open
+T579,9809592902,2026-12-13T08:13:01,whatsapp,"This is my second message, please reply",open
+T580,6398746640,2026-12-13T09:13:45,email,"my parcel seems stuck, please help",open
+T581,9734137483,2026-12-13T09:37:46,whatsapp,where is my order??,closed
+T582,6003299995,2026-12-13T10:39:37,whatsapp,"This is my second message, please reply",open
+T583,6231598662,2026-12-13T11:49:16,whatsapp,"It still shows packed, please check",open
+T584,7118028063,2026-12-13T13:45:06,whatsapp,"my parcel seems stuck, please help",open
+T585,9675858742,2026-12-13T14:27:43,whatsapp,where is my order??,open
+T586,7869411790,2026-12-13T15:21:55,email,where is my order??,open
+T587,7869411790,2026-12-13T17:15:22,email,"Still waiting, no reply yet!!",open
