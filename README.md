@@ -354,3 +354,28 @@ It would need paging (for example 50 at a time). This wasn't measured.
   With several support agents working at once, each person's page would only show the others'
   changes after a refresh.
 - "Delivered" orders have no delivery date in the data, so the timeline doesn't show one.
+
+## What I'd do with another week
+
+**Part B (Brew Buddy)**
+- **Test on new questions.** The stopwords, the Hinglish word map and the four prompt rules were
+  all tuned while looking at the same 15 questions, so 15 / 15 is probably optimistic. I'd write
+  20 fresh questions with expected answers first, then run both versions on them.
+- **Measure each change on its own.** `python brew_buddy.py --model big --out results_retrieval_only.json`
+  would show how much of the saving comes from retrieval alone and how much from the small model.
+- **Handle the rate limit properly.** Log every retry with its wait time, so latency shows the
+  model's own speed and the rate-limit wait separately, and space out calls in batch runs.
+- **One source of truth for the product.** The knowledge base still says bottles while the
+  product page sells cans; on a real store both would read from the same product data.
+
+**Part A (product page)**
+- Check prices and coupons on the server too. Right now the browser works out the total, which
+  is fine for a demo but must never be trusted on a real store.
+- Turn the template into a Shopify section with product metafields, and host the can photos on
+  the store's own CDN instead of the image generator's.
+
+**Part C (support tool)**
+- Paging for the ticket lists, so they stay quick with thousands of open tickets.
+- Live updates when several agents work at once, and PostgreSQL instead of SQLite once many
+  people write at the same time (same SQL, same indexes).
+- A delivery date in the data, so the timeline can show when an order arrived.
