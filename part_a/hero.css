@@ -1,0 +1,142 @@
+/* part_a/hero.css: the brand slider at the top of the product page. Everything is scoped to .hero
+   so it can't change the product page below (style.css). */
+.hero { font-family: Inter, system-ui, sans-serif; }
+.hero button { font: inherit; border: 0; padding: 0; background: none; cursor: pointer; color: inherit; }
+.hero a { color: inherit; text-decoration: none; }
+
+/* ---------- hero + slides ---------- */
+.hero { position: relative; width: 100%; height: 100svh; overflow: hidden; touch-action: pan-y; background: #04070e;
+        --u: 1; --ox: 0px; --oy: 0px; --nu: 1; --navInk: #fff; }
+.slide { position: absolute; inset: 0; background: var(--stage); visibility: hidden; z-index: 0; }
+.slide.is-on { visibility: visible; z-index: 1; }
+.slide.is-in { visibility: visible; z-index: 2; }
+
+/* art: the 1440x900 design frame; clipped top/bottom only, so the mirrors can fill wide screens */
+.art { position: absolute; left: var(--ox); top: var(--oy); width: calc(var(--u) * 1440px); height: calc(var(--u) * 900px);
+       overflow: visible clip;
+       --mx: 0px; --my: 0%; --mb: var(--my); }
+.hero.gx .art { --mx: calc(var(--u) * 150px); }
+.hero.gy .art { --my: 6%; }
+.hero.sm .art { --my: 9%; --mb: 24%; }
+.mv { position: relative; width: 100%; height: 100%; will-change: transform; }
+.mv.ghost { position: absolute; inset: 0; pointer-events: none; }
+.mv > img { display: block; width: 100%; aspect-ratio: 2048 / 1280; object-fit: cover; object-position: 50% 0; }
+.mv { --pw: calc(var(--u) * 1440px); }   /* rendered photo width, for the printed strips */
+/* Printed strips: the cans in the photos carry another brand's name and flavours. Each strip sits
+   over one printed line, shows the can's own surface copied from --dy photo pixels away (same
+   columns, so the same shading and droplets) and writes our text on it. --x/--y/--w/--h/--dy are
+   photo pixels (2048 x 1280); hero.js sets them. */
+.print { position: absolute; display: grid; place-items: center; pointer-events: none; white-space: nowrap; line-height: 1;
+         left: calc(var(--x) / 2048 * 100%); top: calc(var(--y) / 1280 * 100%);
+         width: calc(var(--w) / 2048 * 100%); height: calc(var(--h) / 1280 * 100%);
+         background: var(--img) no-repeat; background-size: var(--pw) auto;
+         background-position: calc(var(--pw) * var(--x) / -2048) calc(var(--pw) * (var(--y) + var(--dy)) / -2048);
+         /* soft edges on all four sides, so the copied surface blends in */
+         --fade-y: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+         --fade-x: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+         -webkit-mask-image: var(--fade-y), var(--fade-x); -webkit-mask-composite: source-in;
+                 mask-image: var(--fade-y), var(--fade-x);         mask-composite: intersect; }
+.print.brand { font: 600 calc(var(--pw) * 35 / 2048) Newsreader, Georgia, serif; font-variation-settings: 'opsz' 72; letter-spacing: -.01em; }
+.print.flav  { font: 500 calc(var(--pw) * 18 / 2048) Inter, sans-serif; letter-spacing: .13em; }
+.print.small { font: 500 calc(var(--pw) * 16 / 2048) Inter, sans-serif; letter-spacing: .03em; }
+.print.flav i { margin-right: -.13em; }    /* letter-spacing adds space after the last letter too */
+/* Look printed, not pasted: ink colour sampled from the original lettering on each can, darker
+   toward the can's curved sides (like the photo's lighting), slightly soft like the photo,
+   and a touch see-through so the metal texture shows. */
+.print i { font-style: normal; color: transparent; -webkit-background-clip: text; background-clip: text;
+           background-image: linear-gradient(90deg, var(--canEdge), var(--canInk) 28%, var(--canInk) 72%, var(--canEdge));
+           filter: blur(calc(var(--pw) * 0.00017)); opacity: .94; }
+.print.small i, .print.flav i { opacity: .88; }
+.mir { position: absolute; top: 0; width: 100%; height: 100%; background: var(--img) 50% 0 / 100% auto no-repeat; transform: scaleX(-1); }
+.mir.l { right: 100%; } .mir.r { left: 100%; }
+.vid { position: absolute; left: 0; top: 0; width: 100%; height: 90%; opacity: 0;
+       transform: translateY(var(--vy)) scale(var(--vs)); transform-origin: 50% 0; }
+.vid.on { opacity: 1; }
+.vid > img, .vid > video, .vid > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vid > img { object-fit: cover; object-position: 50% 0; }
+.vid > video { object-fit: fill; opacity: 0; }
+.vid > video.on { opacity: 1; }
+.seam { position: absolute; inset: 0; background: var(--img) 0 0 / 100% auto no-repeat;
+        -webkit-mask-image: linear-gradient(180deg, transparent 77.4%, #000 90%);
+                mask-image: linear-gradient(180deg, transparent 77.4%, #000 90%); }
+/* Edge fades in the stage colour (instead of a mask over the video, which drops frames).
+   On windows wider than the photo, the side areas are filled with plain stage colour too:
+   the mirrored copies alone made the blurred edge can meet its own reflection (a "split can"). */
+.art::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 3; pointer-events: none;
+  --side: max(0px, var(--ox));
+  left: calc(-1 * var(--side)); right: calc(-1 * var(--side));
+  background:
+    linear-gradient(var(--stage), var(--stage)) left top / var(--side) 100% no-repeat,
+    linear-gradient(var(--stage), var(--stage)) right top / var(--side) 100% no-repeat,
+    linear-gradient(90deg, var(--stage), transparent) var(--side) 0 / var(--mx) 100% no-repeat,
+    linear-gradient(270deg, var(--stage), transparent) right var(--side) top 0 / var(--mx) 100% no-repeat,
+    linear-gradient(180deg, var(--stage), transparent) left top / 100% var(--my) no-repeat,
+    linear-gradient(0deg, var(--stage), transparent) left bottom / 100% var(--mb) no-repeat; }
+
+/* ---------- copy ---------- */
+.copy { position: absolute; z-index: 4; left: calc(var(--ox) + var(--u) * 320px); top: calc(var(--oy) + var(--u) * 491px);
+        width: calc(var(--u) * 801px); display: flex; flex-direction: column; align-items: center; text-align: center;
+        color: var(--ink); will-change: transform; }
+.copy.ghost { pointer-events: none; }
+.pill { display: inline-flex; align-items: center; height: calc(var(--u) * 43px); padding: 0 calc(var(--u) * 19px) 0 calc(var(--u) * 20.5px);
+        border: calc(var(--u) * 1.6px) solid var(--pill); border-radius: 999px; color: var(--pill);
+        font-family: Archivo, sans-serif; font-weight: 760; font-stretch: 115%; font-size: calc(var(--u) * 15.4px);
+        letter-spacing: .13em; text-transform: uppercase; }
+.copy h1, .copy h2 { margin: calc(var(--u) * 12px) 0 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 112%;
+        font-size: calc(var(--u) * 83px); line-height: calc(var(--u) * 71px); letter-spacing: -.005em; text-transform: uppercase; }
+.copy h1 span, .copy h2 span { display: block; white-space: nowrap; }
+.body { margin: calc(var(--u) * 8px) 0 0; font-weight: 400; font-size: calc(var(--u) * 16px); line-height: calc(var(--u) * 24px); color: var(--muted); }
+.body span { display: block; }
+.btns { display: flex; gap: calc(var(--u) * 15px); margin-top: calc(var(--u) * 17px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; width: calc(var(--u) * 152px); height: calc(var(--u) * 45px);
+       border-radius: 999px; font-weight: 550; font-size: calc(var(--u) * 13.6px); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.btn:hover { transform: translateY(-1px); }
+.btn.fill { background: var(--fill); color: var(--fillInk); }
+.btn.line { border: calc(var(--u) * 1.6px) solid var(--line); color: var(--lineInk); }
+
+/* ---------- fixed UI ---------- */
+.nav { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--nu) * 78px); z-index: 5; color: var(--navInk); transition: color .45s; }
+.logo { display: flex; align-items: center; gap: calc(var(--nu) * 10px); position: absolute; left: calc(var(--nu) * 112px); top: calc(var(--nu) * 25px); font-family: Newsreader, Georgia, serif;
+        font-weight: 600; font-size: calc(var(--nu) * 31.6px); letter-spacing: -.01em; line-height: 1.1; }
+.logo img { width: 1.05em; height: 1.05em; border-radius: 22%; background: #000; }
+.links { position: absolute; left: 50%; top: calc(var(--nu) * 30.5px); transform: translateX(calc(var(--nu) * -174px));
+         display: flex; gap: calc(var(--nu) * 44px); font-size: calc(var(--nu) * 13.5px); }
+.links a { opacity: .96; transition: opacity .3s; } .links a:hover { opacity: .7; }
+.search { position: absolute; right: calc(var(--nu) * 190px); top: calc(var(--nu) * 29px); width: calc(var(--nu) * 20px); height: calc(var(--nu) * 20px); }
+.search svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.cart { position: absolute; right: calc(var(--nu) * 102px); top: calc(var(--nu) * 22px); width: calc(var(--nu) * 68px); height: calc(var(--nu) * 33px);
+        display: grid; place-items: center; border-radius: 999px; background: #cd9f6e; color: #16100a; font-weight: 500;
+        font-size: calc(var(--nu) * 14.4px); overflow: visible; }
+.hero .badge { position: absolute; right: -6px; top: -6px; height: 19px; min-width: 19px; padding: 0 5px; border-radius: 999px; display: grid;
+         place-items: center; background: #fbf7f1; color: #16100a; font: 700 11px/1 Inter, sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.arrow { position: absolute; z-index: 5; top: calc(var(--oy) + var(--u) * 367px); width: max(32px, calc(var(--u) * 46px)); height: max(32px, calc(var(--u) * 46px));
+         border-radius: 50%; background: #fafafa; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.16); transition: transform .3s; }
+.arrow:hover { transform: scale(1.06); }
+.arrow svg { width: 42%; height: 42%; fill: none; stroke: #0b0f18; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#prev { left: calc(var(--nu) * 20px); } #next { right: calc(var(--nu) * 20px); }
+#dashes { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); top: calc(var(--oy) + var(--u) * 843px); display: flex; gap: calc(var(--u) * 8px); }
+#dashes button { position: relative; width: calc(var(--u) * 46px); height: max(3px, calc(var(--u) * 4px)); background: var(--navInk); opacity: .32;
+                 border-radius: 2px; transition: opacity .45s, background-color .45s; }
+#dashes button::before { content: ""; position: absolute; inset: -10px; }
+#dashes button.active { opacity: 1; }
+.fly { overflow: hidden; }
+.fly .plate-box { position: absolute; background: var(--img) no-repeat; background-size: var(--pw) auto; }
+.fly { position: fixed; z-index: 20; pointer-events: none; background-repeat: no-repeat; border-radius: 13% / 4.2%;
+       filter: drop-shadow(0 14px 18px rgba(0,0,0,.28)); will-change: transform, opacity; }
+
+/* ---------- small layout: phones, tablets, portrait ---------- */
+.hero.sm .copy { left: 16px; right: 16px; width: auto; top: calc(var(--oy) + var(--u) * 505px); }
+.hero.sm .pill { height: 34px; font-size: 12.5px; padding: 0 15px 0 16px; border-width: 1.4px; }
+.hero.sm .copy h1, .hero.sm .copy h2 { font-size: min(84px, 12.6vw); line-height: .86; margin-top: 14px; }
+.hero.sm .body { font-size: 15px; line-height: 22px; max-width: 30em; }
+.hero.sm .body span { display: inline; }
+.hero.sm .btns { gap: 12px; }
+.hero.sm .btn { height: 44px; width: auto; padding: 0 24px; font-size: 14.5px; }
+.hero.sm .btn.line { border-width: 1.4px; }
+.hero.sm .links { display: none; }
+.hero.sm #dashes { top: auto; bottom: 24px; gap: 7px; }
+.hero.sm #dashes button { width: 34px; height: 3px; }
+.hero.sm .arrow { width: 40px; height: 40px; top: calc(var(--oy) + var(--u) * 300px); }
+.hero.sm #prev { left: 12px; } .hero.sm #next { right: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .hero *, .hero *::before, .hero *::after { transition: none !important; } }

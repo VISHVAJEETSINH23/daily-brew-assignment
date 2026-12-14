@@ -1,0 +1,120 @@
+{
+  "id": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "short_name": "Hazelnut",
+  "size": "200 ml × 6 pack",
+  "units": 6,
+  "unit_name": "can",
+  "badge": "New",
+  "tagline": "Our classic cold brew with a toasty hazelnut aroma. Still no added sugar.",
+  "hero_lines": [
+    "Our classic cold brew with a toasty hazelnut aroma.",
+    "Still no added sugar."
+  ],
+  "price": 600,
+  "mrp": 660,
+  "theme": {
+    "stage": "#0a0500",
+    "surface": "#1b1008",
+    "ink": "#f3e9de",
+    "muted": "#c2ae98",
+    "accent": "#d9a86c",
+    "accent_ink": "#15100a",
+    "glow": "#7a3a12"
+  },
+  "can": {
+    "photo": "hf_20261207_100953_8fcb15c8-0bf8-42f4-9af1-5aa97c9dafa4.png",
+    "still": "hf_20261207_170414_3c6580f1-b6de-4bd3-8850-3a37d28d9068.png",
+    "clip": "hf_20261207_171132_e50ba198-be5e-4477-9661-dfc3e41d5d9d.mp4",
+    "clip_y": "0.37%",
+    "clip_scale": 0.9975,
+    "alt": "Daily Brew Hazelnut Cold Brew can beside an iced coffee with coffee beans and golden toffee pieces",
+    "ink": "#fbead5",
+    "ink_edge": "#d6bb98",
+    "prints": [
+      ["HAZELNUT", "flav", 832, 456, 168, 30, 26],
+      ["200 mL", "small", 878, 631, 76, 24, -22]
+    ]
+  },
+  "highlights": [
+    "About 150 mg caffeine per can",
+    "No added sugar",
+    "Natural hazelnut flavour"
+  ],
+  "shipping_note": "Ships in 1–2 business days · Free shipping above ₹499",
+  "benefits": [
+    {
+      "title": "Dessert-like, sugar-free",
+      "text": "The hazelnut aroma makes it taste sweet without a single gram of added sugar."
+    },
+    {
+      "title": "Same slow steep",
+      "text": "Made exactly like our Classic: 100% Arabica, steeped cold for a smooth cup."
+    },
+    {
+      "title": "Café flavour at home",
+      "text": "Pour over ice or add cold milk for a hazelnut latte in seconds."
+    }
+  ],
+  "ingredients": {
+    "items": [
+      "100% Arabica coffee from Chikmagalur, Karnataka",
+      "Filtered water",
+      "Natural hazelnut flavour"
+    ],
+    "note": "No added sugar, no milk, no preservatives. Vegan. Contains no actual nuts."
+  },
+  "how_to_serve": [
+    "Shake the can well before opening.",
+    "Pour over ice for a nutty black coffee.",
+    "For a hazelnut latte, mix 1 part cold brew with 1 part cold milk.",
+    "Keep refrigerated at 2–6°C and finish within 7 days of opening."
+  ],
+  "faqs": [
+    {
+      "q": "Is it sweet?",
+      "a": "It smells and tastes nutty and dessert-like, but there's no added sugar. Add a little syrup if you like it sweeter."
+    },
+    {
+      "q": "Is it safe if I have a nut allergy?",
+      "a": "It uses a natural hazelnut flavour, not hazelnuts. If you have a nut allergy, please check with your doctor before trying it."
+    },
+    {
+      "q": "How long does it last?",
+      "a": "Unopened cans last 60 days from the manufacturing date when refrigerated. Once opened, finish within 7 days."
+    },
+    {
+      "q": "Can I mix packs with the Classic?",
+      "a": "Yes. Add both to your cart; shipping is free on orders above ₹499."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Sneha R.",
+      "city": "Mumbai",
+      "rating": 5,
+      "date": "2026-12-08",
+      "title": "Tastes like a café latte",
+      "text": "With oat milk this is my new favourite. Can't believe there's no sugar."
+    },
+    {
+      "name": "Vikram P.",
+      "city": "Chennai",
+      "rating": 4,
+      "date": "2026-12-05",
+      "title": "Nice aroma",
+      "text": "The hazelnut is clear but not overpowering. Slightly pricier than the Classic."
+    },
+    {
+      "name": "Isha T.",
+      "city": "Jaipur",
+      "rating": 5,
+      "date": "2026-12-02",
+      "title": "Ordered again",
+      "text": "Finished the first pack in a week. Second one is already on the way."
+    }
+  ],
+  "related": [
+    "classic-cold-brew"
+  ]
+}

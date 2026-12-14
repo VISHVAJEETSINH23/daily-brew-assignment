@@ -1,0 +1,127 @@
+{
+  "id": "classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew",
+  "short_name": "Classic",
+  "size": "200 ml × 6 pack",
+  "units": 6,
+  "unit_name": "can",
+  "badge": "Bestseller",
+  "tagline": "Smooth, low-bitterness cold brew, steeped slow and ready to drink straight from the fridge.",
+  "hero_lines": [
+    "Smooth, low-bitterness cold brew, steeped slow.",
+    "No added sugar. Straight from the fridge."
+  ],
+  "price": 540,
+  "mrp": 600,
+  "theme": {
+    "stage": "#04070e",
+    "surface": "#0c1424",
+    "ink": "#e2e8ef",
+    "muted": "#9fabbd",
+    "accent": "#cf9e61",
+    "accent_ink": "#15100a",
+    "glow": "#1e3d73"
+  },
+  "can": {
+    "photo": "hf_20261207_100911_51b2fc42-b0ba-407a-9eeb-28b15bf816d4.png",
+    "still": "hf_20261207_170409_496bb6ca-6c0d-4197-951a-e70c7912f5d8.png",
+    "clip": "hf_20261207_171126_15e61ce1-6cae-42cf-b9b6-e20890026358.mp4",
+    "clip_y": "0.185%",
+    "clip_scale": 0.9975,
+    "alt": "Daily Brew Classic Cold Brew can beside an iced coffee glass with floating ice and coffee beans",
+    "ink": "#eceef2",
+    "ink_edge": "#a9b0bc",
+    "prints": [
+      ["CLASSIC", "flav", 846, 458, 136, 30, 32],
+      ["200 mL", "small", 878, 631, 76, 24, -22]
+    ]
+  },
+  "highlights": [
+    "About 150 mg caffeine per can",
+    "No added sugar",
+    "Vegan"
+  ],
+  "shipping_note": "Ships in 1–2 business days · Free shipping above ₹499",
+  "benefits": [
+    {
+      "title": "Ready in seconds",
+      "text": "No brewing, no equipment. Shake, pour over ice and you're done."
+    },
+    {
+      "title": "Smooth, never bitter",
+      "text": "Steeped cold for hours, so it tastes rounder and less acidic than hot-brewed coffee."
+    },
+    {
+      "title": "Clean label",
+      "text": "Just 100% Arabica coffee and filtered water. No sugar, no milk, no preservatives."
+    }
+  ],
+  "ingredients": {
+    "items": [
+      "100% Arabica coffee from Chikmagalur, Karnataka",
+      "Filtered water"
+    ],
+    "note": "No added sugar, no milk, no preservatives. Vegan."
+  },
+  "how_to_serve": [
+    "Shake the can well before opening.",
+    "Pour over ice and drink it black.",
+    "For a cold brew latte, mix 1 part cold brew with 1 part cold milk.",
+    "Keep refrigerated at 2–6°C and finish within 7 days of opening."
+  ],
+  "faqs": [
+    {
+      "q": "How long does it last?",
+      "a": "Unopened cans last 60 days from the manufacturing date when kept refrigerated; check the best-before date on the base. Once opened, finish it within 7 days. Please don't freeze the cans."
+    },
+    {
+      "q": "How much caffeine is in one can?",
+      "a": "About 150 mg per 200 ml can. If you're pregnant, have a heart condition or take medication, please check with your doctor first."
+    },
+    {
+      "q": "Does it contain sugar or milk?",
+      "a": "No. It's only coffee and filtered water: no added sugar, no milk and no preservatives. It's vegan."
+    },
+    {
+      "q": "What if a can arrives dented or leaking?",
+      "a": "Share a photo with our support team within 48 hours of delivery and we'll send a free replacement or a full refund."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Priya S.",
+      "city": "Bengaluru",
+      "rating": 5,
+      "date": "2026-11-28",
+      "title": "My 4 pm fix",
+      "text": "Smooth and not bitter at all. I keep two in the office fridge every week."
+    },
+    {
+      "name": "Rahul M.",
+      "city": "Pune",
+      "rating": 4,
+      "date": "2026-11-19",
+      "title": "Great with milk",
+      "text": "A bit strong for me black, but half and half with cold milk is perfect."
+    },
+    {
+      "name": "Ananya K.",
+      "city": "Ahmedabad",
+      "rating": 5,
+      "date": "2026-11-07",
+      "title": "Better than café cold brew",
+      "text": "Tastes fresh and clean. Delivery took 4 days, cans were packed well."
+    },
+    {
+      "name": "Farhan A.",
+      "city": "Delhi",
+      "rating": 4,
+      "date": "2026-10-30",
+      "title": "Good value",
+      "text": "₹90 a can is fair for this quality. Wish there was a bigger pack."
+    }
+  ],
+  "related": [
+    "hazelnut-cold-brew"
+  ]
+}

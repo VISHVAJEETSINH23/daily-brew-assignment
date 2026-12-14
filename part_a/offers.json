@@ -1,0 +1,30 @@
+{
+  "offers": [
+    {
+      "id": "hazelnut-launch",
+      "enabled": true,
+      "text": "Launch week: Buy 2, get 1 free on Hazelnut Cold Brew",
+      "code": null,
+      "products": [
+        "hazelnut-cold-brew"
+      ],
+      "start": "2026-12-15T00:00:00+05:30",
+      "end": "2026-12-21T23:59:59+05:30",
+      "deal": {
+        "buy": 2,
+        "get": 1
+      }
+    },
+    {
+      "id": "brew15",
+      "enabled": true,
+      "text": "Flat 15% off on orders above ₹999",
+      "code": "BREW15",
+      "products": "all",
+      "start": "2026-12-01T00:00:00+05:30",
+      "end": "2026-12-31T23:59:59+05:30",
+      "percent_off": 15,
+      "min_order": 999
+    }
+  ]
+}

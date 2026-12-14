@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Daily Brew</title>
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&family=Inter:wght@100..900&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-page">
+<!-- part_a/checkout.html: the form is written here; checkout.js fills the order summary from the
+     cart (cart.js), the product JSON files and offers.json, and works out the prices (pricing.js).
+     Demo only: the order is not sent anywhere and no payment details are asked for. -->
+<header class="co-head">
+  <a class="co-logo" id="back" href="index.html"><img src="logo-mark.png" alt="">Daily Brew</a>
+  <a class="co-back" id="back-link" href="index.html">← Back to shop</a>
+</header>
+
+<main class="wrap co" id="checkout">
+  <form class="co-form" id="form" novalidate>
+    <h1>Checkout</h1>
+
+    <fieldset>
+      <legend>Contact</legend>
+      <label>Full name<input name="name" autocomplete="name" required minlength="2" data-msg="Please enter your name."></label>
+      <label>Mobile number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required
+             pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 digits" data-msg="Please enter a 10-digit Indian mobile number."></label>
+      <label>Email <span class="muted">(optional, for the receipt)</span><input name="email" type="email" autocomplete="email"
+             data-msg="This email address doesn't look right."></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Delivery address</legend>
+      <label>House, street and area<input name="address" autocomplete="street-address" required minlength="8"
+             data-msg="Please enter the full address."></label>
+      <div class="co-two">
+        <label>City<input name="city" autocomplete="address-level2" required minlength="2" data-msg="Please enter the city."></label>
+        <label>Pincode<input name="pincode" inputmode="numeric" autocomplete="postal-code" required pattern="[1-9][0-9]{5}"
+               maxlength="6" data-msg="Please enter a 6-digit pincode."></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment</legend>
+      <label class="pay"><input type="radio" name="pay" value="online" checked>
+        <span><b>Pay online</b><span class="muted">UPI, cards, net banking or wallets</span></span></label>
+      <label class="pay" id="cod-option"><input type="radio" name="pay" value="cod">
+        <span><b>Cash on Delivery</b><span class="muted" id="cod-note"></span></span></label>
+      <p class="muted small">This is a demo store: you won't be asked for payment details, and no order is sent.</p>
+    </fieldset>
+
+    <button class="add place" type="submit" id="place">Place order</button>
+  </form>
+
+  <aside class="co-summary" id="summary" aria-live="polite"></aside>
+</main>
+
+<script type="module" src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Brew</title>
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,100..900&family=Inter:wght@100..900&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero.css">
+</head>
+<body>
+<!-- part_a/index.html: one template for every product. Nothing product-specific lives here:
+     product.js fills it from products/<id>.json (?product=<id>) and the banner from offers.json.
+     product.js also starts the slider on top (hero.js), one slide per product. -->
+<div class="offer" id="offer" hidden></div>
+<div class="hero" id="hero">
+  <header class="nav">
+    <a class="logo" href="#"><img src="logo-mark.png" alt="">Daily Brew</a>
+    <nav class="links"><a href="#">Home</a><a href="#product" data-to-product>Shop</a><a href="#">Our Story</a><a href="#">Contact Us</a><a href="#">Journal</a></nav>
+    <a class="search" href="#" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg></a>
+    <a class="cart" id="cart" href="#" aria-label="Cart">Cart</a>
+  </header>
+  <!-- slides are built by hero.js -->
+  <button class="arrow" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arrow" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="dashes" role="tablist" aria-label="Slides"></div>
+</div>
+<main class="page" id="product" aria-live="polite"><p class="loading">Loading…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p class="loading">This page needs JavaScript to load the product.</p></noscript>
+<script type="module" src="product.js"></script>
+</body>
+</html>

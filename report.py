@@ -72,6 +72,7 @@ def summarise(path, scores):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # the ₹ sign crashes Windows' default console encoding
     files = ["results_baseline.json", "results_mine.json"] + sys.argv[1:]
     scores = load_scores()
     print("| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) "
