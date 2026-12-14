@@ -5,6 +5,9 @@ Part C (a "Where is my order?" tool for the support team).
 
 ## See everything on one page
 
+**Live:** https://daily-brew-assignment.vercel.app (all three parts; the first visit after a
+quiet spell can take a few seconds while Vercel starts the function).
+
 ```
 python website.py        # then open http://127.0.0.1:8080
 ```

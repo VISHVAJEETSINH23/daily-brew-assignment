@@ -4,5 +4,5 @@
       "includeFiles": "{website.py,brew_buddy.py,llm.py,report.py,results_*.json,kb/**,eval/scores.csv,web/**,part_a/**,part_c/*.py,part_c/data/**,part_c/static/**}"
     }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index?__path=$1" }]
 }

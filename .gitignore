@@ -14,3 +14,7 @@ usage_log_site.jsonl
 
 # Original 1 MB logo; the pages use cropped copies in part_c/static and part_a
 Daily Brew Gold Emblem.png
+
+.vercel
+.env*
+!.env.example
