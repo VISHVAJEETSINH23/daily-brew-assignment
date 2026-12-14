@@ -76,6 +76,9 @@ Written 2026-12-12 so work can continue in a new Claude Code session on Adi's la
   and `eval/scores.csv`.
 - Real runs done 12–13 Dec: baseline 11/15 good, ₹49.22 per 1,000 Qs, 4.44 s;
   mine 12/15 good, ₹6.12 per 1,000 Qs, 0.47 s. Total spend ~₹1.6 (43 calls).
+- 14 Dec: prompt got four rules (off-topic, Hinglish, all numbers, no KB ids); final run
+  15/15 good, ₹7.46, 1.64 s (3 calls slowed by Groq rate limit). v1 kept as results_mine_v1.json.
+  Total spend ~₹1.9 (82 calls).
 - First baseline run crashed on save (starter code has no `encoding=`, cp1252 on Windows);
   re-ran with `PYTHONUTF8=1`. The lost run's 15 calls are the first 15 lines of usage_log.jsonl.
 - Scored by Adi in `eval/score_ui.py` (strict reading of expected.md: Hindi script ≠ Hinglish).
@@ -96,7 +99,9 @@ Written 2026-12-12 so work can continue in a new Claude Code session on Adi's la
    of the saving comes from retrieval alone.
 3. Bonus: Dubai paragraph / config.
 4. ~~Sunday: Part C~~: done 13 Dec.
-5. Monday: single-page site (Part B chat + results table + Part C), README "another week"
+5. ~~Part A~~ done 13 Dec as well (Adi's call, though the brief says A *or* C): JSON-driven
+   product page (Classic + Hazelnut), offers.json banner with IST dates, 9 node tests, README section.
+6. Monday: single-page site (built 13 Dec: website.py + web/) (Part B chat + results table + Part C), README "another week"
    (include Part C ticket-list paging), AI_NOTES (Adi writes), ai-logs export, video, submit.
 
 ## Candidate AI mistakes seen so far (Adi decides which to use, in their own words)

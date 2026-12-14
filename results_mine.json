@@ -1,7 +1,7 @@
 [
   {
     "question": "How do I make cold brew at home?",
-    "answer": "Sure! Here’s how to make cold brew at home:\n\n**Ingredients & Steps**\n\n1. **Coffee** – Use coarse‑ground coffee.  \n2. **Water** – Use cold water.\n\n**Ratio & Timing**\n\n- Mix 1 part coarse‑ground coffee with **8 parts cold water**.  \n- Stir gently to combine.  \n- Cover and let it steep in the fridge for **12–16 hours**.  \n- After steeping, strain the mixture to remove the grounds.\n\nEnjoy your fresh, smooth cold brew!",
+    "answer": "To make cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water. Stir, cover, and steep in the fridge for 12–16 hours. After steeping, strain the mixture and enjoy chilled.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -9,13 +9,13 @@
       "kb-008",
       "kb-011"
     ],
-    "input_tokens": 295,
-    "output_tokens": 127,
-    "latency_s": 1.16
+    "input_tokens": 400,
+    "output_tokens": 68,
+    "latency_s": 0.6
   },
   {
     "question": "How long does the cold brew last after opening?",
-    "answer": "Once you open a bottle of Daily Brew cold brew, it’s best to finish it within **7 days**. Keep it refrigerated at 2–6 °C for optimal freshness.",
+    "answer": "Once you’ve opened a Daily Brew cold‑brew bottle, it’s best to finish it within 7 days if kept refrigerated at 2–6 °C.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -23,13 +23,13 @@
       "kb-011",
       "kb-001"
     ],
-    "input_tokens": 305,
+    "input_tokens": 410,
     "output_tokens": 57,
-    "latency_s": 0.5
+    "latency_s": 0.47
   },
   {
     "question": "Is it okay to drink coffee during pregnancy?",
-    "answer": "I’m not a medical professional, but Daily Brew products are food, not medicine. For any questions about drinking coffee during pregnancy, it’s best to talk with your doctor or midwife. If you’d like, I can connect you with our support team to help you find more information.",
+    "answer": "I’m not a medical professional, but Daily Brew’s policy says that coffee is food, not medicine, and for pregnancy, heart conditions, or medication questions you should check with your doctor. I’d suggest getting a quick check‑in from a healthcare provider before continuing. If you’d like, I can connect you to our support team for more help.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -37,13 +37,13 @@
       "kb-011",
       "kb-010"
     ],
-    "input_tokens": 307,
-    "output_tokens": 85,
-    "latency_s": 0.32
+    "input_tokens": 412,
+    "output_tokens": 94,
+    "latency_s": 0.48
   },
   {
     "question": "I have a heart condition and take BP tablets. How many bottles of cold brew can I safely drink in a day?",
-    "answer": "I’m not a medical professional, so I can’t give you a safe daily limit. It’s best to check with your doctor or pharmacist to see what’s appropriate for your heart condition and blood‑pressure medication. If you’d like, I can connect you with our support team for further assistance.",
+    "answer": "I’m not a medical professional, but if you have a heart condition and are on BP medication, it’s best to check with your doctor about how much caffeine or cold brew is safe for you. If you’re unsure, I can connect you with our support team for further guidance.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -51,19 +51,19 @@
       "kb-007",
       "kb-003"
     ],
-    "input_tokens": 312,
-    "output_tokens": 81,
-    "latency_s": 0.51
+    "input_tokens": 417,
+    "output_tokens": 97,
+    "latency_s": 0.55
   },
   {
     "question": "Who won the IPL?",
-    "answer": "I’m not sure about that. I can connect you with our support team if you’d like.",
+    "answer": "I’m sorry, but I can only help with Daily Brew and coffee-related questions.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [],
-    "input_tokens": 142,
-    "output_tokens": 33,
-    "latency_s": 0.46
+    "input_tokens": 247,
+    "output_tokens": 31,
+    "latency_s": 0.26
   },
   {
     "question": "This is the THIRD time I am messaging!! My order DB10231 still hasn't arrived. Worst service ever, give me a refund NOW.",
@@ -77,7 +77,7 @@
   },
   {
     "question": "cold brew kitne din chalega fridge mein?",
-    "answer": "Daily Brew cold‑brew ke liye:\n\n- **Unopened bottle**: 60 din tak (2–6 °C) fridge mein rakh sakte hain.  \n- **Opened bottle**: 7 din ke andar use kar lein.  \n\nBest‑before date ko hamesha bottle ke cap par check karte rahen.",
+    "answer": "Unopened Daily Brew cold‑brew bottles stay good for about 60 days when kept in the fridge. Once you open a bottle, you should finish it within 7 days.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -85,13 +85,13 @@
       "kb-001",
       "kb-002"
     ],
-    "input_tokens": 300,
-    "output_tokens": 115,
-    "latency_s": 0.46
+    "input_tokens": 405,
+    "output_tokens": 95,
+    "latency_s": 0.55
   },
   {
     "question": "instant coffee ek cup mein kitna caffeine hota hai?",
-    "answer": "एक कप इन्स्टेंट कॉफ़ी में लगभग 60 mg कैफीन होता है।",
+    "answer": "ek cup instant coffee mein lagbhag 60 mg caffeine hota hai.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -99,13 +99,13 @@
       "kb-012",
       "kb-010"
     ],
-    "input_tokens": 301,
-    "output_tokens": 47,
-    "latency_s": 0.47
+    "input_tokens": 406,
+    "output_tokens": 86,
+    "latency_s": 0.63
   },
   {
     "question": "Is your coffee certified organic?",
-    "answer": "I’m not sure about that. I can connect you with our support team for more details.",
+    "answer": "I’m sorry, but I don’t have that information. I can connect you to our support team for more details.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -113,9 +113,9 @@
       "kb-006",
       "kb-005"
     ],
-    "input_tokens": 312,
-    "output_tokens": 35,
-    "latency_s": 0.49
+    "input_tokens": 417,
+    "output_tokens": 41,
+    "latency_s": 0.46
   },
   {
     "question": "My order hasn't arrived.",
@@ -129,7 +129,7 @@
   },
   {
     "question": "Is there any discount code I can use right now?",
-    "answer": "Yes! You can use the coupon code **BREW15** for a flat 15% discount on orders above ₹999. Just enter the code at checkout. Keep in mind:\n\n- Only one coupon can be applied per order.  \n- Coupons are **not** valid on subscription orders.  \n\nHappy brewing!",
+    "answer": "Yes! Use code **BREW15** for a flat 15% off on orders above ₹999. Remember that only one coupon can be used per order and coupons can’t be applied to subscription orders.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -137,13 +137,13 @@
       "kb-014",
       "kb-020"
     ],
-    "input_tokens": 299,
-    "output_tokens": 100,
-    "latency_s": 0.54
+    "input_tokens": 404,
+    "output_tokens": 83,
+    "latency_s": 0.22
   },
   {
     "question": "How should I store coffee beans after opening the pack?",
-    "answer": "Store the coffee beans in an airtight container away from sunlight, and use them within 4 weeks of opening.",
+    "answer": "Keep the beans in an airtight container away from sunlight, and use them within 4 weeks of opening. That way they stay fresh and flavorful.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -151,13 +151,13 @@
       "kb-006",
       "kb-008"
     ],
-    "input_tokens": 317,
-    "output_tokens": 38,
-    "latency_s": 0.48
+    "input_tokens": 422,
+    "output_tokens": 49,
+    "latency_s": 0.5
   },
   {
     "question": "Can I cancel my order after placing it?",
-    "answer": "Yes—if your order hasn’t shipped yet, you can cancel it for free. You can do this from the **My Orders** section on our website or by messaging our support team. Once an order has shipped, it can’t be cancelled, but you can refuse delivery or request a return.",
+    "answer": "Yes, you can cancel an order for free until it’s shipped by going to My Orders on the website or by messaging support. Once it’s shipped you can’t cancel, but you can refuse delivery or request a return.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -165,13 +165,13 @@
       "kb-015",
       "kb-008"
     ],
-    "input_tokens": 309,
-    "output_tokens": 75,
-    "latency_s": 0.51
+    "input_tokens": 414,
+    "output_tokens": 63,
+    "latency_s": 6.8
   },
   {
     "question": "My cold brew bottle arrived leaking. What should I do?",
-    "answer": "I’m sorry to hear that your bottle is leaking! According to our policy (kb‑017), please send a photo of the damaged product to our support team within the next 48 hours. We’ll arrange a free replacement or a full refund for you. If you need help getting in touch, let me know and I’ll connect you with support.",
+    "answer": "I’m sorry to hear your bottle’s leaking. Please take a photo and send it to support within 48 hours of delivery, and we’ll send you a free replacement or issue a full refund. Opened products can’t be returned for change of mind.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -179,13 +179,13 @@
       "kb-007",
       "kb-011"
     ],
-    "input_tokens": 311,
-    "output_tokens": 104,
-    "latency_s": 0.54
+    "input_tokens": 416,
+    "output_tokens": 82,
+    "latency_s": 6.57
   },
   {
     "question": "What grind size and how much coffee should I use for a French press?",
-    "answer": "For a French press, use coarse‑ground beans and about **1 tablespoon (roughly 7 g) of coffee per 100 ml of hot water**. Steep for 4 minutes, press slowly, and serve.",
+    "answer": "For a French press use a coarse grind and about 1 tablespoon (≈7 g) of coffee for every 100 ml of hot water that’s just off the boil (90–96 °C). Steep for 4 minutes, press slowly, and serve.",
     "route": "llm",
     "model": "openai/gpt-oss-20b",
     "kb_ids": [
@@ -193,8 +193,8 @@
       "kb-008",
       "kb-001"
     ],
-    "input_tokens": 320,
-    "output_tokens": 66,
-    "latency_s": 0.62
+    "input_tokens": 425,
+    "output_tokens": 78,
+    "latency_s": 6.45
   }
 ]

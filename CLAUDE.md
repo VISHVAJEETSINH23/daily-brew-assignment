@@ -26,6 +26,10 @@ report.py           builds the results table from results_*.json + eval/scores.c
 eval/scores.csv     my hand scores (good / bad) for every answer of every version
 eval/score_ui.py    local web page for scoring: both answers side by side, saves to scores.csv
 results_*.json      raw outputs from each run, committed as-is
+part_a/             product page template: index.html + product.js fill from products/<id>.json; offers.json drives the banner;
+                    hero.js: slider (one can per product), cans.js: can photos + printed strips, motion.js: page animations
+                    cart.js (localStorage) + cart-drawer.js, checkout.html/js (demo, no payment), pricing.js: KB shipping/coupon/COD rules
+website.py + web/   the one-page site: Part B chat + results + per-question compare, Part A + Part C embedded
 part_c/             support tool: generate_data, db (SQL), replies, views (HTML), app (server), static/, tests, bench
 ai-logs/            exported AI session transcripts, raw
 AI_NOTES.md         where the AI got things wrong, and one decision I made against it
@@ -49,6 +53,7 @@ PYTHONUTF8=1 python baseline.py # writes results_baseline.json (15 API calls, bi
                                 # PYTHONUTF8=1: starter code saves without encoding, crashes on Windows otherwise
 python brew_buddy.py --dry-run   # shows routing + retrieved KB ids, no API calls
 python brew_buddy.py            # writes results_mine.json (13 API calls, small model, top-3 KB)
+                                # results_mine_v1.json = first run with the baseline's prompt (kept)
 python eval/score_ui.py         # score each answer good / bad at http://127.0.0.1:8000, then:
 python report.py                # prints the README results table
 
@@ -57,6 +62,13 @@ python part_c/generate_data.py  # rebuilds part_c/data/orders.csv + tickets.csv 
 python part_c/app.py            # support page at http://127.0.0.1:8001 (--reset rebuilds support.db)
 python -m unittest discover -s part_c -v   # Part C tests
 python part_c/bench.py          # search speed on 1 lakh orders, with/without indexes (temp DB)
+
+# Part A (static files; needs HTTP, not file://)
+python -m http.server 8002 -d part_a   # or via website.py at /part_a/
+node --test "part_a/*.test.js"         # Part A tests (Node 21+, no packages)
+
+# The one-page site (all parts). Each chat question = 1 real Groq call, logged to usage_log_site.jsonl
+python website.py               # http://127.0.0.1:8080
 ```
 
 Provider: Groq. Models: openai/gpt-oss-120b (big) and openai/gpt-oss-20b (small).
