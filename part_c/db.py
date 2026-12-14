@@ -9,6 +9,7 @@ app.py builds it on first start, and `python part_c/app.py --reset` rebuilds it.
 Run on its own for a quick check:  python part_c/db.py
 """
 import csv
+import os
 import re
 import sqlite3
 from datetime import datetime, timedelta
@@ -17,7 +18,8 @@ from pathlib import Path
 from generate_data import AS_OF, iso  # the dataset's fixed "today", so flags never drift
 
 HERE = Path(__file__).parent
-DB_PATH = HERE / "support.db"
+# SUPPORT_DB lets a host with a read-only disk (Vercel) put the live copy in /tmp.
+DB_PATH = Path(os.environ.get("SUPPORT_DB", HERE / "support.db"))
 WEEK_AGO = iso(AS_OF - timedelta(days=7))
 # kb-004 says orders ship in 1-2 business days; still packed after 3 calendar days = stuck.
 PACKING_DAYS = 3

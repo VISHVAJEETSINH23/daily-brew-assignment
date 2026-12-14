@@ -30,6 +30,7 @@ part_a/             product page template: index.html + product.js fill from pro
                     hero.js: slider (one can per product), cans.js: can photos + printed strips, motion.js: page animations
                     cart.js (localStorage) + cart-drawer.js, checkout.html/js (demo, no payment), pricing.js: KB shipping/coupon/COD rules
 website.py + web/   the one-page site: Part B chat + results + per-question compare, Part A + Part C embedded
+api/index.py        Vercel entry point for website.py (DB + usage log in /tmp); vercel.json routes every path to it
 part_c/             support tool: generate_data, db (SQL), replies, views (HTML), app (server), static/, tests, bench
 ai-logs/            exported AI session transcripts, raw
 AI_NOTES.md         where the AI got things wrong, and one decision I made against it

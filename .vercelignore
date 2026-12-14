@@ -1,0 +1,7 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.db
+usage_log_site.jsonl
+Daily Brew Gold Emblem.png

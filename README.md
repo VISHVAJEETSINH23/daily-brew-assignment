@@ -17,6 +17,12 @@ Part C support tool. The Part B numbers there are computed from the same files a
 table below. Questions asked on the page are logged to `usage_log_site.jsonl`, not to
 `usage_log.jsonl`, so they never mix with the measured runs.
 
+**Hosted on Vercel.** The same server runs as one Vercel Python function (`api/index.py`,
+`vercel.json`); no code is duplicated. Vercel's disk is read-only except `/tmp`, so there the
+Part C database is built from the CSVs in `/tmp` when an instance starts, and resolving a ticket
+lasts only while that instance is warm. To deploy: import the GitHub repo in Vercel (no build
+settings needed) and add `GROQ_API_KEY` under Settings → Environment Variables.
+
 ## What's here so far
 
 - `kb/`: 20 knowledge-base entries. kb-001 to kb-005 are from the assignment; kb-006 to kb-020 are my own (made-up but realistic facts for a made-up brand).

@@ -33,7 +33,8 @@ import report  # noqa: E402
 import app as support  # noqa: E402  (part_c/app.py)
 import db as support_db  # noqa: E402  (part_c/db.py)
 
-llm.USAGE_LOG = "usage_log_site.jsonl"  # demo questions must not mix with the measured runs
+# demo questions must not mix with the measured runs; SITE_USAGE_LOG moves it to /tmp on Vercel
+llm.USAGE_LOG = os.environ.get("SITE_USAGE_LOG", "usage_log_site.jsonl")
 PORT = 8080
 WEB = ROOT / "web"
 WEB_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8"}
