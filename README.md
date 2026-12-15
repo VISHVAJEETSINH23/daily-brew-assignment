@@ -3,6 +3,12 @@
 Part B (Brew Buddy, made cheaper), Part A (a product page template with an offer banner) and
 Part C (a "Where is my order?" tool for the support team).
 
+## Video walkthrough
+
+- [videos/15.12.2026_10.40.09_REC.mp4](videos/15.12.2026_10.40.09_REC.mp4): main walkthrough (5:03):
+  demo, results table and an AI mistake I caught.
+- [videos/15.12.2026_10.53.43_REC.mp4](videos/15.12.2026_10.53.43_REC.mp4): second clip (0:42).
+
 ## See everything on one page
 
 **Live:** https://daily-brew-assignment.vercel.app (all three parts; the first visit after a
