@@ -1,18 +1,57 @@
 # Daily Brew take-home
 
-Part B (Brew Buddy, made cheaper), Part A (a product page template with an offer banner) and
-Part C (a "Where is my order?" tool for the support team).
+Take-home assignment for a made-up D2C coffee brand, Daily Brew. **Part B** makes the "Brew
+Buddy" customer assistant cheaper without worse answers, measured on 15 test questions.
+**Part C** is a "Where is my order?" tool for the support team, on SQLite. **Part A** (done as
+well) is a product page template with an offer banner, a cart and checkout.
 
-## Video walkthrough
+| | |
+|---|---|
+| **Live demo** (all three parts) | https://daily-brew-assignment.vercel.app |
+| **Video walkthrough** (5:03) | https://youtu.be/gYCbU8VtOSE (file: [`videos/15.12.2026_10.40.09_REC.mp4`](videos/15.12.2026_10.40.09_REC.mp4)) |
+| **Short clip** (0:42) | https://youtu.be/CoqlPSwxbuI (file: [`videos/15.12.2026_10.53.43_REC.mp4`](videos/15.12.2026_10.53.43_REC.mp4)) |
+| **Code** | https://github.com/vishvajeetsinh23/daily-brew-assignment |
 
-- [videos/15.12.2026_10.40.09_REC.mp4](videos/15.12.2026_10.40.09_REC.mp4): main walkthrough (5:03):
-  demo, results table and an AI mistake I caught.
-- [videos/15.12.2026_10.53.43_REC.mp4](videos/15.12.2026_10.53.43_REC.mp4): second clip (0:42).
+### Results at a glance (Part B, 15 test questions)
 
-## See everything on one page
+| Version | Cost per 1,000 questions | Avg latency | Good answers (scored by hand) |
+|---|---|---|---|
+| Baseline (starter code: whole KB, big model) | ₹49.22 | 4.44 s | 11 / 15 |
+| **Mine** (order-status skip, BM25 top 3, small model, prompt rules) | **₹7.46** | **1.64 s** | **15 / 15** |
 
-**Live:** https://daily-brew-assignment.vercel.app (all three parts; the first visit after a
-quiet spell can take a few seconds while Vercel starts the function).
+About 6.6× cheaper and 2.7× faster, with 4 more good answers. Full table, cost formula and
+caveats in [Part B](#part-b-making-brew-buddy-cheaper).
+
+### What's in this repo
+
+| Deliverable | Where |
+|---|---|
+| Part B: KB (5 given + 15 own entries), baseline, my version, 15 questions + expected answers, results table, cost formula, Dubai bonus | [Part B](#part-b-making-brew-buddy-cheaper), `kb/`, `baseline.py`, `brew_buddy.py`, `eval/`, `report.py`, `results_*.json`, `usage_log.jsonl` |
+| Part C: 1,000 orders from a script, search, suggested replies, both flags, 1 lakh orders answer (SQLite bonus) | [Part C](#part-c-where-is-my-order-tool-for-the-support-team), `part_c/` |
+| Part A: JSON-driven product page, offer banner by date, cart and checkout, safe-release bonus | [Part A](#part-a-product-page-template-offer-banner-cart-and-checkout), `part_a/` |
+| Instructions for AI tools | [`CLAUDE.md`](CLAUDE.md) |
+| 3 AI mistakes + 1 decision against the AI | [`AI_NOTES.md`](AI_NOTES.md) |
+| Raw AI transcripts | [`ai-logs/`](ai-logs/) |
+| What I'd do with another week | [below](#what-id-do-with-another-week) |
+
+### Quick start (under 5 minutes)
+
+Needs Python 3.11+ (and Node 21+ only for the Part A tests).
+
+```
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                                    # add a Groq key (only the live chat needs it)
+python website.py                                       # http://127.0.0.1:8080: all three parts
+```
+
+Each part also runs on its own; see its section. Tests: `python -m unittest discover -s part_c`
+(13) and `node --test "part_a/*.test.js"` (16).
+
+## The one-page site
+
+**Live:** https://daily-brew-assignment.vercel.app (the first visit after a quiet spell can
+take a few seconds while Vercel starts the function).
 
 ```
 python website.py        # then open http://127.0.0.1:8080
@@ -32,13 +71,11 @@ Part C database is built from the CSVs in `/tmp` when an instance starts, and re
 lasts only while that instance is warm. To deploy: import the GitHub repo in Vercel (no build
 settings needed) and add `GROQ_API_KEY` under Settings → Environment Variables.
 
-## What's here so far
+## Part B: making Brew Buddy cheaper
 
 - `kb/`: 20 knowledge-base entries. kb-001 to kb-005 are from the assignment; kb-006 to kb-020 are my own (made-up but realistic facts for a made-up brand).
 - `eval/questions.txt`: 15 test questions, including 2 medical, 1 off-topic, 1 angry customer, 2 Hinglish and 1 the KB can't answer (#9).
 - `eval/expected.md`: what a good answer to each question must contain. Written and committed before any model was run.
-
-## Part B: making Brew Buddy cheaper
 
 ### Run it (about 5 minutes)
 
@@ -46,7 +83,7 @@ settings needed) and add `GROQ_API_KEY` under Settings → Environment Variables
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                                    # paste your Groq key into .env
-python baseline.py                                      # starter code, whole KB, big model
+PYTHONUTF8=1 python baseline.py                         # starter code, whole KB, big model (see Windows note)
 python brew_buddy.py                                    # my version
 python report.py                                        # results table
 ```
@@ -108,7 +145,7 @@ rules cost about ₹1.34 per 1,000 questions and fixed its three bad answers.
   table uses the full input price, so real cost is slightly lower than shown.
 
 **Windows note:** the starter code saves `results_baseline.json` with `open(..., "w")` and no
-encoding, so on Windows it uses cp1252 and crashes on characters like ` ` that the model
+encoding, so on Windows it uses cp1252 and crashes on characters like the narrow space `\u202f` that the model
 returns. I didn't change `baseline.py`; run it in Python's UTF-8 mode instead:
 `set PYTHONUTF8=1` (cmd), `$env:PYTHONUTF8=1` (PowerShell) or `PYTHONUTF8=1 python baseline.py` (bash).
 
@@ -155,7 +192,7 @@ reading my own code rather than by testing:
   add a `questions_ae.txt` with Arabic and UAE-specific questions and score it the same way
   before launch, since a small model may be weaker in Arabic than in English.
 
-## Part A: product page template + offer banner
+## Part A: product page template, offer banner, cart and checkout
 
 The assignment asks for Part A *or* Part C. I did Part C in full first, then Part A as well,
 because it is the "update the website" side of the job. Plain HTML, CSS and JavaScript, no

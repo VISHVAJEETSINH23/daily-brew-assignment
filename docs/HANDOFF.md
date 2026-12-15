@@ -3,6 +3,15 @@
 Written 2026-12-12 so work can continue in a new Claude Code session on Adi's laptop.
 `CLAUDE.md` holds the rules; this file holds the story, decisions and next steps.
 
+## Status 15 Dec 2026: ready to submit
+
+Everything the brief asks for is in the repo: Parts B, C and A, `CLAUDE.md`, `AI_NOTES.md`,
+`ai-logs/`, README (run, results, another week), video (YouTube https://youtu.be/gYCbU8VtOSE,
+clip https://youtu.be/CoqlPSwxbuI, files in `videos/`). Live site on Vercel:
+https://daily-brew-assignment.vercel.app (deployed from this laptop with the Vercel CLI, not
+linked to GitHub: run `vercel deploy --prod` after changes). The repo is public.
+The day-by-day plan and "Next steps" below are the history of how it was built.
+
 ## The situation
 
 - Adi is applying for **Associate Software Engineer (intern → full-time) at Gutbasket**, Raysan, Gandhinagar.

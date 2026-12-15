@@ -10,6 +10,8 @@ A take-home assignment for a made-up D2C coffee brand, **Daily Brew**.
 
 - **Part B (mandatory):** make the "Brew Buddy" customer assistant cheaper without making answers worse, and prove it with measured numbers.
 - **Part C:** a "Where is my order?" tool for the support team (search orders, suggested replies for open tickets, flags), backed by SQLite.
+- **Part A** (done as well): a JSON-driven product page with an offer banner, cart and checkout.
+- Live: https://daily-brew-assignment.vercel.app (Vercel, `api/index.py`). Redeploy after changes with `vercel deploy --prod`.
 
 The reviewers care most about: it runs, the numbers are honest, and I (the author) understand every line. Prefer small, readable code over clever code.
 
